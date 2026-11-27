@@ -1,0 +1,217 @@
+.ot-lang {
+  position: relative;
+  display: inline-block;
+}
+
+.ot-lang__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 2.25rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  color: var(--color-forest-900);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.ot-lang__trigger:hover {
+  border-color: var(--color-emerald-600);
+  background-color: var(--color-emerald-50);
+}
+
+.ot-lang__icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-emerald-600);
+  flex-shrink: 0;
+}
+
+.ot-lang__prefix {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.ot-lang__current {
+  white-space: nowrap;
+}
+
+.ot-lang__caret {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.ot-lang__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 90;
+  min-width: 230px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 0.45rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ot-lang--mobile .ot-lang__menu,
+.ot-lang--left .ot-lang__menu {
+  left: 0;
+  right: auto;
+}
+
+.ot-lang__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-forest-900);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.ot-lang__option:hover {
+  background-color: var(--color-surface-soft);
+}
+
+.ot-lang__option.is-active {
+  background-color: var(--color-emerald-50);
+  color: var(--color-forest-900);
+}
+
+.ot-lang__option-badge {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 8px;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  display: grid;
+  place-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-forest-900);
+  flex-shrink: 0;
+}
+
+.ot-lang__option.is-active .ot-lang__option-badge {
+  background-color: var(--color-emerald-600);
+  border-color: var(--color-emerald-600);
+  color: var(--color-white);
+}
+
+.ot-lang__option-names {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.ot-lang__option-names strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.ot-lang__option-names small {
+  font-size: 0.73rem;
+  color: var(--color-text-muted);
+}
+
+.ot-lang__check {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-emerald-600);
+  flex-shrink: 0;
+}
+
+/* Dashboard Settings Panel Variant */
+.ot-lang-panel {
+  padding: 1.1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ot-lang-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-forest-900);
+}
+
+.ot-lang-panel__head svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-emerald-600);
+  flex-shrink: 0;
+}
+
+.ot-lang-panel__head strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.ot-lang-panel__head span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.ot-lang-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 0.55rem;
+}
+
+.ot-lang-panel__btn {
+  padding: 0.62rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-white);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.ot-lang-panel__btn:hover {
+  border-color: var(--color-emerald-500);
+}
+
+.ot-lang-panel__btn.is-active {
+  border-color: var(--color-emerald-600);
+  background-color: var(--color-emerald-50);
+}
+
+.ot-lang-panel__native {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-forest-900);
+}
+
+.ot-lang-panel__eng {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}

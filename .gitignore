@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables (never commit Firebase keys or private credentials)
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+
+# Firebase cache & debug logs
+.firebase/
+firebase-debug*.log
+firestore-debug.log
+
+# Private keys & service account credentials
+*serviceAccount*.json
+*-adminsdk-*.json
+*.pem
+*.key
+
+# Logs & OS files
+*.log
+.DS_Store

@@ -1,0 +1,94 @@
+.ot-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.ot-logo__mark {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.ot-logo:hover .ot-logo__mark {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.ot-logo--sm .ot-logo__mark {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+
+.ot-logo--lg .ot-logo__mark {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.ot-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.ot-logo__name {
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+  color: var(--color-forest-900);
+}
+
+.ot-logo__name span {
+  color: var(--color-emerald-600);
+}
+
+.ot-logo__tagline {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  margin-top: 0.14rem;
+}
+
+/* SVG internal theme */
+.ot-logo__bg {
+  fill: var(--color-forest-900);
+}
+
+.ot-logo__leaf {
+  fill: var(--color-emerald-500);
+}
+
+.ot-logo__vein {
+  stroke: var(--color-white);
+}
+
+.ot-logo__node {
+  fill: var(--color-emerald-100);
+}
+
+.ot-logo__node-origin {
+  fill: var(--color-white);
+}
+
+/* Dark footer variant */
+.ot-logo--dark .ot-logo__name {
+  color: var(--color-white);
+}
+
+.ot-logo--dark .ot-logo__name span {
+  color: var(--color-emerald-400);
+}
+
+.ot-logo--dark .ot-logo__tagline {
+  color: rgba(236, 253, 245, 0.72);
+}
+
+.ot-logo--dark .ot-logo__bg {
+  fill: rgba(255, 255, 255, 0.1);
+  stroke: rgba(52, 211, 153, 0.35);
+  stroke-width: 1;
+}

@@ -1,0 +1,42 @@
+.ot-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ot-status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.ot-status-badge--pending {
+  background-color: var(--color-amber-50);
+  color: var(--color-amber-600);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+}
+
+.ot-status-badge--active {
+  background-color: var(--color-emerald-50);
+  color: var(--color-emerald-600);
+  border: 1px solid var(--color-emerald-100);
+}
+
+.ot-status-badge--completed {
+  background-color: var(--color-forest-900);
+  color: var(--color-emerald-400);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+.ot-status-badge--rejected {
+  background-color: var(--color-danger-50);
+  color: var(--color-danger-600);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}

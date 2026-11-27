@@ -1,0 +1,232 @@
+.ot-dash {
+  min-height: 100dvh;
+  background-color: var(--color-surface-soft);
+}
+
+.ot-dash__header {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.ot-dash__header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.ot-dash__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ot-dash__home-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ot-dash__home-link:hover {
+  color: var(--color-forest-900);
+}
+
+.ot-dash__main {
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.ot-dash__hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--color-forest-900) 0%, var(--color-forest-800) 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+}
+
+.ot-dash__role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--color-emerald-400);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.ot-dash__role-pill svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ot-dash__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
+}
+
+.ot-dash__subtitle {
+  font-size: 0.98rem;
+  color: rgba(236, 253, 245, 0.82);
+  max-width: 55ch;
+  line-height: 1.6;
+}
+
+.ot-dash__profile-card {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+
+.ot-dash__profile-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 0.9rem;
+}
+
+.ot-dash__avatar {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 12px;
+  background-color: rgba(16, 185, 129, 0.22);
+  color: var(--color-emerald-400);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ot-dash__profile-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.ot-dash__profile-role {
+  font-size: 0.8rem;
+  color: var(--color-emerald-400);
+  font-weight: 600;
+}
+
+.ot-dash__profile-meta {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ot-dash__profile-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.ot-dash__profile-meta dt {
+  color: rgba(236, 253, 245, 0.68);
+}
+
+.ot-dash__profile-meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-white);
+  text-align: right;
+  word-break: break-word;
+}
+
+.ot-dash__profile-meta dd.is-verified {
+  color: var(--color-emerald-400);
+}
+
+.ot-dash__modules-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.ot-dash__modules-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--color-forest-900);
+}
+
+.ot-dash__modules-head span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-emerald-600);
+  background-color: var(--color-emerald-50);
+  border: 1px solid var(--color-emerald-100);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.ot-dash__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+.ot-dash__card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.ot-dash__card-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-emerald-600);
+  background-color: var(--color-emerald-50);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.7rem;
+}
+
+.ot-dash__card h3 {
+  font-size: 1.05rem;
+  color: var(--color-forest-900);
+  margin-bottom: 0.4rem;
+}
+
+.ot-dash__card p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+@media (min-width: 760px) {
+  .ot-dash__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .ot-dash__hero {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+  }
+}

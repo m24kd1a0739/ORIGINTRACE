@@ -1,0 +1,254 @@
+.ot-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.ot-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.ot-field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ot-field__label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-forest-900);
+}
+
+.ot-field__input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ot-field__input {
+  width: 100%;
+  padding: 0.74rem 0.92rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  color: var(--color-text-primary);
+  font-size: 0.94rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ot-field__input:hover:not(:disabled) {
+  border-color: var(--color-forest-700);
+}
+
+.ot-field__input:focus {
+  outline: none;
+  border-color: var(--color-emerald-600);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+.ot-field__input:disabled {
+  background-color: var(--color-surface-soft);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.ot-field__input--password {
+  padding-right: 2.85rem;
+}
+
+.ot-field__input-wrap.has-error .ot-field__input,
+.ot-field__input.has-error {
+  border-color: var(--color-danger-600);
+}
+
+.ot-field__input-wrap.has-error .ot-field__input:focus,
+.ot-field__input.has-error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.ot-field__eye-btn {
+  position: absolute;
+  right: 0.45rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.ot-field__eye-btn:hover:not(:disabled) {
+  color: var(--color-forest-900);
+  background-color: var(--color-surface-muted);
+}
+
+.ot-field__eye-btn svg {
+  width: 1.12rem;
+  height: 1.12rem;
+}
+
+.ot-field__hint {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.ot-field__error {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-danger-600);
+}
+
+/* Role Selector Cards */
+.ot-role-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.ot-role-fieldset legend {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-forest-900);
+  margin-bottom: 0.45rem;
+}
+
+.ot-role-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+
+@media (min-width: 480px) {
+  .ot-role-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ot-role-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.35rem;
+  padding: 0.78rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface-soft);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ot-role-option:hover:not(:disabled) {
+  border-color: var(--color-emerald-500);
+  background-color: var(--color-white);
+}
+
+.ot-role-option.is-selected {
+  border-color: var(--color-emerald-600);
+  background-color: var(--color-emerald-50);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+}
+
+.ot-role-option__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-forest-900);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ot-role-option__head svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-emerald-600);
+}
+
+.ot-role-option__desc {
+  font-size: 0.73rem;
+  line-height: 1.38;
+  color: var(--color-text-secondary);
+}
+
+/* Banners & Alerts */
+.ot-alert {
+  padding: 0.82rem 0.98rem;
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.48;
+  border: 1px solid transparent;
+}
+
+.ot-alert--error {
+  background-color: var(--color-danger-50);
+  border-color: rgba(220, 38, 38, 0.25);
+  color: var(--color-danger-600);
+}
+
+.ot-alert--success {
+  background-color: var(--color-emerald-50);
+  border-color: var(--color-emerald-100);
+  color: var(--color-forest-900);
+}
+
+.ot-alert--warning {
+  background-color: var(--color-amber-50);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #92400e;
+}
+
+.ot-alert code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background-color: rgba(13, 43, 29, 0.08);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+
+.ot-auth-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-emerald-600);
+  cursor: pointer;
+}
+
+.ot-auth-link-btn:hover {
+  text-decoration: underline;
+}
+
+.ot-auth-card__footer {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+}
+
+.ot-auth-card__footer a {
+  font-weight: 700;
+  color: var(--color-emerald-600);
+}
+
+.ot-auth-card__footer a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,101 @@
+.ot-inline-qr-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  margin: auto;
+  width: min(94vw, 480px);
+}
+
+.ot-inline-qr-dialog::backdrop {
+  background: rgba(7, 27, 18, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.ot-inline-qr-dialog__card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ot-inline-qr-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ot-inline-qr-dialog__head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--color-forest-900);
+}
+
+.ot-inline-qr-dialog__head p {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.ot-inline-qr-dialog__close {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ot-inline-qr-dialog__viewport-wrap {
+  background-color: var(--color-forest-950);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ot-inline-qr-dialog__viewport {
+  width: 100%;
+  max-width: 300px;
+}
+
+.ot-inline-qr-dialog__hint {
+  font-size: 0.85rem;
+  color: rgba(236, 253, 245, 0.8);
+  text-align: center;
+}
+
+.ot-inline-qr-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ot-inline-qr-dialog__upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  color: var(--color-forest-900);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ot-inline-qr-dialog__upload svg {
+  width: 1rem;
+  height: 1rem;
+}

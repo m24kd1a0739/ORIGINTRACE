@@ -1,0 +1,179 @@
+.ot-auth-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  margin: auto;
+  max-width: min(92vw, 460px);
+  width: 100%;
+  overflow: visible;
+}
+
+.ot-auth-dialog::backdrop {
+  background: rgba(7, 27, 18, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.ot-auth-dialog__card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(1.4rem, 3vw, 2rem);
+}
+
+.ot-auth-dialog__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.ot-auth-dialog__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-emerald-50);
+  color: var(--color-emerald-600);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.ot-auth-dialog__badge svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ot-auth-dialog__close {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-forest-900);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ot-auth-dialog__close:hover {
+  background-color: var(--color-surface-muted);
+}
+
+.ot-auth-dialog__title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-forest-900);
+  margin-bottom: 0.3rem;
+}
+
+.ot-auth-dialog__sub {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.ot-auth-dialog__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  margin-bottom: 1.25rem;
+}
+
+.ot-auth-dialog__tab {
+  border: 0;
+  background: transparent;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.ot-auth-dialog__tab.is-active {
+  background-color: var(--color-white);
+  color: var(--color-forest-900);
+  box-shadow: var(--shadow-xs);
+}
+
+.ot-auth-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.ot-auth-dialog__roles {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.ot-auth-dialog__roles legend {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-forest-900);
+  margin-bottom: 0.45rem;
+}
+
+.ot-auth-dialog__role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.ot-auth-dialog__role-chip {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-white);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.ot-auth-dialog__role-chip.is-selected {
+  border-color: var(--color-emerald-600);
+  background-color: var(--color-emerald-50);
+  color: var(--color-forest-900);
+}
+
+.ot-auth-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ot-auth-dialog__field span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-forest-900);
+}
+
+.ot-auth-dialog__field input {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  font-size: 0.92rem;
+}
+
+.ot-auth-dialog__field input:focus {
+  outline: none;
+  border-color: var(--color-emerald-600);
+}
+
+.ot-auth-dialog__notice {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-emerald-50);
+  border: 1px solid var(--color-emerald-100);
+  color: var(--color-forest-900);
+  font-size: 0.84rem;
+  font-weight: 600;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "origintrace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ORIGINTRACE - From Farm to Trust. AG-02 Farm-to-Plate Traceability for Genuine Organic Produce.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "html5-qrcode": "^2.3.8",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.11"
+  }
+}

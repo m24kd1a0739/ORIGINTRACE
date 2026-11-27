@@ -1,0 +1,808 @@
+rules_version = '2';
+
+// ============================================================================
+// ORIGINTRACE — Prototype Firestore Security Rules
+// ============================================================================
+// Collections:
+//   - users/{userId}
+//   - retailerDirectory/{userId}
+//   - farmerProfiles/{userId}
+//   - counters/{counterId}
+//   - batches/{batchId}
+//   - batches/{batchId}/history/{eventId}
+//   - supplyChainEvents/{eventId} (append-only; Admin may delete ONLY isDemo == true)
+//   - quantityDiscrepancies/{discrepancyId}
+//   - batchRelationships/{relId}
+//   - anomalyAlerts/{alertId} (deterministic alerts; Admin may delete ONLY isDemo == true)
+//   - anomalyInvestigations/{alertId} (Admin-only private notes & audit history)
+//   - publicVerifications/{batchId} (public get-by-ID only, zero PII or private notes)
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasUserDoc() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        (hasUserDoc() && getUserRole() == 'Admin')
+      );
+    }
+
+    function isFarmer() {
+      return hasUserDoc() && getUserRole() == 'Farmer';
+    }
+
+    function isDistributor() {
+      return hasUserDoc() && getUserRole() == 'Distributor';
+    }
+
+    function isRetailer() {
+      return hasUserDoc() && getUserRole() == 'Retailer';
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function validStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(email) {
+      return validStr(email, 5, 150) &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidPhone(phone) {
+      return validStr(phone, 7, 20) &&
+        phone.matches("^[0-9+()\\-\\s]{7,20}$");
+    }
+
+    function isValidRole(role) {
+      return role in ['Farmer', 'Distributor', 'Retailer', 'Admin'];
+    }
+
+    function isAllowedSelfSignupRole(role) {
+      return role in ['Farmer', 'Distributor', 'Retailer'];
+    }
+
+    function isValidFarmingMethod(method) {
+      return method in ['Organic', 'Natural', 'Conventional'];
+    }
+
+    function isValidBatchUnit(unit) {
+      return unit in ['kg', 'quintal', 'tonne'];
+    }
+
+    function isValidBatchStatus(status) {
+      return status in ['Pending', 'Active', 'Completed', 'Rejected'];
+    }
+
+    function isValidDateYMD(dateStr) {
+      return dateStr is string && dateStr.matches("^\\d{4}-\\d{2}-\\d{2}$");
+    }
+
+    function isValidBatchIdFormat(batchId) {
+      return batchId is string && batchId.matches("^ORG-20\\d{2}-\\d{4,}(-[A-Z0-9]{1,4})?$");
+    }
+
+    function isValidCropImage(url) {
+      return url is string &&
+        url.size() <= 350000 &&
+        (url == '' || url.matches("^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$"));
+    }
+
+    function isValidCertificationStatus(certStatus) {
+      return certStatus in ['Verified', 'Claimed', 'Not Provided'];
+    }
+
+    function isBatchFarmerOwner(batchId) {
+      return isFarmer() && (
+        (
+          exists(/databases/$(database)/documents/batches/$(batchId)) &&
+          get(/databases/$(database)/documents/batches/$(batchId)).data.farmerId == request.auth.uid
+        ) ||
+        (
+          getAfter(/databases/$(database)/documents/batches/$(batchId)).data.farmerId == request.auth.uid
+        )
+      );
+    }
+
+    function isBatchDistributor(batchId) {
+      return isDistributor() && (
+        (
+          exists(/databases/$(database)/documents/batches/$(batchId)) &&
+          get(/databases/$(database)/documents/batches/$(batchId)).data.distributorId == request.auth.uid
+        ) ||
+        (
+          getAfter(/databases/$(database)/documents/batches/$(batchId)).data.distributorId == request.auth.uid
+        )
+      );
+    }
+
+    function isBatchAssignedRetailer(batchId) {
+      return isRetailer() &&
+        exists(/databases/$(database)/documents/batches/$(batchId)) &&
+        get(/databases/$(database)/documents/batches/$(batchId)).data.assignedRetailerId == request.auth.uid;
+    }
+
+    function isBatchParticipant(batchId) {
+      return isAdmin() ||
+        isBatchFarmerOwner(batchId) ||
+        isBatchDistributor(batchId) ||
+        isBatchAssignedRetailer(batchId);
+    }
+
+    // ========================================================================
+    // Domain Validators
+    // ========================================================================
+    function isValidUser(data, userId) {
+      return hasOnlyAllowedFields([
+          'uid', 'fullName', 'email', 'phone', 'role', 'accountStatus',
+          'preferredLanguage', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'uid', 'fullName', 'email', 'phone', 'role', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == userId &&
+        validStr(data.fullName, 2, 100) &&
+        isValidEmail(data.email) &&
+        isValidPhone(data.phone) &&
+        data.role is string &&
+        isValidRole(data.role) &&
+        (!('accountStatus' in data) || data.accountStatus in ['Active', 'Deactivated']) &&
+        (!('preferredLanguage' in data) || data.preferredLanguage in ['en', 'te', 'hi', 'ta', 'kn', 'ml', 'bn', 'mr']) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFarmerProfile(data, userId) {
+      return hasOnlyAllowedFields([
+          'uid', 'fullName', 'farmName', 'phone', 'village', 'district',
+          'state', 'farmLocation', 'farmingMethod', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'uid', 'fullName', 'farmName', 'phone', 'village', 'district',
+          'state', 'farmLocation', 'farmingMethod', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == userId &&
+        validStr(data.fullName, 2, 100) &&
+        validStr(data.farmName, 2, 120) &&
+        isValidPhone(data.phone) &&
+        validStr(data.village, 2, 80) &&
+        validStr(data.district, 2, 80) &&
+        validStr(data.state, 2, 80) &&
+        validStr(data.farmLocation, 2, 180) &&
+        isValidFarmingMethod(data.farmingMethod) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBatchCore(data, batchId) {
+      return data.batchId == batchId &&
+        isValidBatchIdFormat(data.batchId) &&
+        data.farmerId is string &&
+        validStr(data.farmerName, 2, 100) &&
+        validStr(data.farmName, 0, 120) &&
+        validStr(data.cropName, 2, 80) &&
+        validStr(data.cropCategory, 2, 60) &&
+        validStr(data.variety, 1, 80) &&
+        data.quantity is number &&
+        data.quantity > 0 &&
+        data.quantity <= 1000000 &&
+        isValidBatchUnit(data.unit) &&
+        isValidDateYMD(data.harvestDate) &&
+        validStr(data.farmLocation, 2, 180) &&
+        isValidFarmingMethod(data.farmingMethod) &&
+        validStr(data.certificationName, 0, 100) &&
+        validStr(data.certificationId, 0, 80) &&
+        isValidCropImage(data.cropImageUrl) &&
+        validStr(data.cropImageName, 0, 120) &&
+        validStr(data.notes, 0, 1000) &&
+        isValidBatchStatus(data.status) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBatchOptionalSupplyFields(data) {
+      return (!('supplyChainStage' in data) || validStr(data.supplyChainStage, 2, 80)) &&
+        (!('distributorId' in data) || data.distributorId is string) &&
+        (!('distributorName' in data) || validStr(data.distributorName, 0, 100)) &&
+        (!('distributorReceivedQty' in data) || data.distributorReceivedQty == null || (data.distributorReceivedQty is number && data.distributorReceivedQty >= 0)) &&
+        (!('distributorDispatchedQty' in data) || data.distributorDispatchedQty == null || (data.distributorDispatchedQty is number && data.distributorDispatchedQty >= 0)) &&
+        (!('availableQtyForDispatch' in data) || data.availableQtyForDispatch == null || (data.availableQtyForDispatch is number && data.availableQtyForDispatch >= 0)) &&
+        (!('distributorLocation' in data) || validStr(data.distributorLocation, 0, 180)) &&
+        (!('dispatchDestination' in data) || validStr(data.dispatchDestination, 0, 180)) &&
+        (!('dispatchTransportRef' in data) || validStr(data.dispatchTransportRef, 0, 140)) &&
+        (!('assignedRetailerId' in data) || data.assignedRetailerId is string) &&
+        (!('assignedRetailerName' in data) || validStr(data.assignedRetailerName, 0, 100)) &&
+        (!('retailerReceivedQty' in data) || data.retailerReceivedQty == null || (data.retailerReceivedQty is number && data.retailerReceivedQty >= 0)) &&
+        (!('retailLocation' in data) || validStr(data.retailLocation, 0, 180)) &&
+        (!('parentBatchId' in data) || data.parentBatchId == '' || isValidBatchIdFormat(data.parentBatchId)) &&
+        (!('childBatchIds' in data) || (data.childBatchIds is list && data.childBatchIds.size() <= 30)) &&
+        (!('hasDiscrepancy' in data) || data.hasDiscrepancy is bool) &&
+        (!('retailerSold' in data) || data.retailerSold is bool) &&
+        (!('riskScore' in data) || (data.riskScore is number && data.riskScore >= 0 && data.riskScore <= 100)) &&
+        (!('riskLevel' in data) || data.riskLevel in ['Low', 'Medium', 'High', 'Critical']) &&
+        (!('riskReasons' in data) || (data.riskReasons is list && data.riskReasons.size() <= 15)) &&
+        (!('isDemo' in data) || data.isDemo is bool);
+    }
+
+    function isValidBatch(data, batchId) {
+      return hasOnlyAllowedFields([
+          'batchId', 'farmerId', 'farmerName', 'farmName', 'cropName', 'cropCategory',
+          'variety', 'quantity', 'unit', 'harvestDate', 'farmLocation', 'farmingMethod',
+          'certificationName', 'certificationId', 'cropImageUrl', 'cropImageName', 'notes',
+          'status', 'createdAt', 'updatedAt',
+          'supplyChainStage', 'distributorId', 'distributorName',
+          'distributorReceivedQty', 'distributorDispatchedQty', 'availableQtyForDispatch',
+          'distributorLocation', 'dispatchDestination', 'dispatchTransportRef',
+          'assignedRetailerId', 'assignedRetailerName', 'retailerReceivedQty',
+          'retailLocation', 'parentBatchId', 'childBatchIds', 'hasDiscrepancy', 'retailerSold',
+          'riskScore', 'riskLevel', 'riskReasons', 'isDemo'
+        ]) &&
+        hasRequiredFields([
+          'batchId', 'farmerId', 'farmerName', 'farmName', 'cropName', 'cropCategory',
+          'variety', 'quantity', 'unit', 'harvestDate', 'farmLocation', 'farmingMethod',
+          'certificationName', 'certificationId', 'cropImageUrl', 'cropImageName', 'notes',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidBatchCore(data, batchId) &&
+        isValidBatchOptionalSupplyFields(data);
+    }
+
+    function isValidBatchHistory(data) {
+      return hasOnlyAllowedFields([
+          'action', 'status', 'details', 'actorId', 'actorName', 'actorRole', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'action', 'status', 'details', 'actorId', 'actorName', 'actorRole', 'createdAt'
+        ]) &&
+        validStr(data.action, 2, 80) &&
+        isValidBatchStatus(data.status) &&
+        validStr(data.details, 0, 400) &&
+        data.actorId is string &&
+        data.actorId == request.auth.uid &&
+        validStr(data.actorName, 2, 100) &&
+        isValidRole(data.actorRole) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSupplyChainEvent(data, eventId) {
+      return hasOnlyAllowedFields([
+          'eventId', 'batchId', 'eventType', 'previousStage', 'newStage',
+          'responsibleUserId', 'responsibleUserName', 'responsibleRole',
+          'eventTimestamp', 'location', 'quantity', 'unit', 'notes',
+          'transportRef', 'supportingImageUrl', 'supportingImageName', 'isDemo', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'eventId', 'batchId', 'eventType', 'previousStage', 'newStage',
+          'responsibleUserId', 'responsibleUserName', 'responsibleRole',
+          'eventTimestamp', 'location', 'quantity', 'unit', 'notes',
+          'supportingImageUrl', 'createdAt'
+        ]) &&
+        data.eventId == eventId &&
+        isValidBatchIdFormat(data.batchId) &&
+        validStr(data.eventType, 2, 80) &&
+        validStr(data.previousStage, 1, 80) &&
+        validStr(data.newStage, 2, 80) &&
+        data.responsibleUserId == request.auth.uid &&
+        validStr(data.responsibleUserName, 2, 100) &&
+        isValidRole(data.responsibleRole) &&
+        (isAdmin() || data.responsibleRole == getUserRole()) &&
+        validStr(data.eventTimestamp, 4, 60) &&
+        validStr(data.location, 1, 180) &&
+        data.quantity is number &&
+        data.quantity >= 0 &&
+        data.quantity <= 1000000 &&
+        isValidBatchUnit(data.unit) &&
+        validStr(data.notes, 0, 1000) &&
+        (!('transportRef' in data) || validStr(data.transportRef, 0, 140)) &&
+        isValidCropImage(data.supportingImageUrl) &&
+        (!('supportingImageName' in data) || validStr(data.supportingImageName, 0, 120)) &&
+        (!('isDemo' in data) || data.isDemo is bool) &&
+        data.createdAt == request.time;
+    }
+
+    function isValidDiscrepancy(data, discrepancyId) {
+      return hasOnlyAllowedFields([
+          'discrepancyId', 'batchId', 'stage', 'expectedQuantity', 'actualQuantity',
+          'difference', 'unit', 'reportedByUid', 'reportedByName', 'reportedByRole',
+          'reason', 'status', 'isDemo', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'discrepancyId', 'batchId', 'stage', 'expectedQuantity', 'actualQuantity',
+          'difference', 'unit', 'reportedByUid', 'reportedByName', 'reportedByRole',
+          'reason', 'status', 'createdAt'
+        ]) &&
+        data.discrepancyId == discrepancyId &&
+        isValidBatchIdFormat(data.batchId) &&
+        validStr(data.stage, 2, 80) &&
+        data.expectedQuantity is number &&
+        data.actualQuantity is number &&
+        data.difference is number &&
+        isValidBatchUnit(data.unit) &&
+        data.reportedByUid == request.auth.uid &&
+        validStr(data.reportedByName, 2, 100) &&
+        (isAdmin() || data.reportedByRole == getUserRole()) &&
+        validStr(data.reason, 4, 400) &&
+        data.status in ['Open', 'Reviewed'] &&
+        (!('isDemo' in data) || data.isDemo is bool) &&
+        data.createdAt == request.time;
+    }
+
+    function isValidRelationship(data, relId) {
+      return hasOnlyAllowedFields([
+          'relationshipId', 'parentBatchId', 'childBatchId', 'cropName',
+          'childQuantity', 'unit', 'createdByUid', 'createdByName', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'relationshipId', 'parentBatchId', 'childBatchId', 'cropName',
+          'childQuantity', 'unit', 'createdByUid', 'createdByName', 'createdAt'
+        ]) &&
+        data.relationshipId == relId &&
+        isValidBatchIdFormat(data.parentBatchId) &&
+        isValidBatchIdFormat(data.childBatchId) &&
+        validStr(data.cropName, 2, 80) &&
+        data.childQuantity is number &&
+        data.childQuantity > 0 &&
+        isValidBatchUnit(data.unit) &&
+        data.createdByUid == request.auth.uid &&
+        validStr(data.createdByName, 2, 100) &&
+        data.createdAt == request.time;
+    }
+
+    function isValidAnomalyAlert(data, alertId) {
+      return hasOnlyAllowedFields([
+          'alertId', 'batchId', 'category', 'categoryLabel', 'severity',
+          'detectedAt', 'evidence', 'explanation', 'suggestedAction',
+          'resolutionStatus', 'isDemo', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'alertId', 'batchId', 'category', 'categoryLabel', 'severity',
+          'detectedAt', 'evidence', 'explanation', 'suggestedAction',
+          'resolutionStatus', 'createdAt', 'updatedAt'
+        ]) &&
+        data.alertId == alertId &&
+        isValidBatchIdFormat(data.batchId) &&
+        data.category in [
+          'QUANTITY_MISMATCH', 'MISSING_STAGE', 'INVALID_SEQUENCE',
+          'SUSPICIOUS_LOCATION', 'DUPLICATE_EVENT', 'UNUSUAL_TRANSPORT_DURATION'
+        ] &&
+        validStr(data.categoryLabel, 2, 80) &&
+        data.severity in ['Low', 'Medium', 'High', 'Critical'] &&
+        validStr(data.detectedAt, 4, 60) &&
+        data.evidence is map &&
+        validStr(data.explanation, 4, 600) &&
+        validStr(data.suggestedAction, 4, 400) &&
+        data.resolutionStatus in ['Open', 'Under Investigation', 'Resolved'] &&
+        (!('isDemo' in data) || data.isDemo is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPublicVerification(data, batchId) {
+      return hasOnlyAllowedFields([
+          'batchId', 'cropName', 'cropCategory', 'variety', 'quantity', 'unit',
+          'harvestDate', 'farmName', 'farmerName', 'farmLocation', 'farmingMethod',
+          'certificationName', 'certificationId', 'certificationStatus', 'cropImageUrl',
+          'status', 'supplyChainStage', 'anomalyFlag', 'anomalyReason', 'history',
+          'distributorName', 'distributorLocation', 'distributorReceivedQty',
+          'distributorDispatchedQty', 'dispatchDestination', 'dispatchTransportRef',
+          'retailerName', 'retailLocation', 'retailerReceivedQty', 'retailerSold',
+          'parentBatchId', 'childBatches', 'discrepancies',
+          'riskScore', 'riskLevel', 'riskReasons', 'activeWarnings', 'isDemo',
+          'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'batchId', 'cropName', 'cropCategory', 'variety', 'quantity', 'unit',
+          'harvestDate', 'farmName', 'farmerName', 'farmLocation', 'farmingMethod',
+          'certificationName', 'certificationId', 'certificationStatus', 'cropImageUrl',
+          'status', 'supplyChainStage', 'anomalyFlag', 'anomalyReason', 'history',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.batchId == batchId &&
+        isValidBatchIdFormat(data.batchId) &&
+        validStr(data.cropName, 2, 80) &&
+        validStr(data.cropCategory, 2, 60) &&
+        validStr(data.variety, 1, 80) &&
+        data.quantity is number &&
+        data.quantity > 0 &&
+        data.quantity <= 1000000 &&
+        isValidBatchUnit(data.unit) &&
+        isValidDateYMD(data.harvestDate) &&
+        validStr(data.farmName, 0, 120) &&
+        validStr(data.farmerName, 2, 100) &&
+        validStr(data.farmLocation, 2, 180) &&
+        isValidFarmingMethod(data.farmingMethod) &&
+        validStr(data.certificationName, 0, 100) &&
+        validStr(data.certificationId, 0, 80) &&
+        isValidCertificationStatus(data.certificationStatus) &&
+        isValidCropImage(data.cropImageUrl) &&
+        isValidBatchStatus(data.status) &&
+        validStr(data.supplyChainStage, 2, 80) &&
+        data.anomalyFlag is bool &&
+        validStr(data.anomalyReason, 0, 400) &&
+        data.history is list &&
+        data.history.size() <= 40 &&
+        (!('childBatches' in data) || (data.childBatches is list && data.childBatches.size() <= 30)) &&
+        (!('discrepancies' in data) || (data.discrepancies is list && data.discrepancies.size() <= 20)) &&
+        (!('riskScore' in data) || (data.riskScore is number && data.riskScore >= 0 && data.riskScore <= 100)) &&
+        (!('riskLevel' in data) || data.riskLevel in ['Low', 'Medium', 'High', 'Critical']) &&
+        (!('riskReasons' in data) || (data.riskReasons is list && data.riskReasons.size() <= 15)) &&
+        (!('activeWarnings' in data) || (data.activeWarnings is list && data.activeWarnings.size() <= 15)) &&
+        (!('isDemo' in data) || data.isDemo is bool) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ========================================================================
+    // Users & Non-PII Retailer Directory
+    // ========================================================================
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+
+      allow create: if isOwner(userId) &&
+        isValidUser(request.resource.data, userId) &&
+        isAllowedSelfSignupRole(request.resource.data.role) &&
+        (!('accountStatus' in request.resource.data) || request.resource.data.accountStatus == 'Active') &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+
+      allow update: if isValidUser(request.resource.data, userId) &&
+        request.resource.data.updatedAt == request.time &&
+        (
+          (isOwner(userId) && areImmutableFieldsUnchanged(['uid', 'email', 'role', 'accountStatus', 'createdAt'])) ||
+          (isAdmin() && areImmutableFieldsUnchanged(['uid', 'email', 'createdAt']))
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /retailerDirectory/{userId} {
+      allow read: if isDistributor() || isRetailer() || isAdmin();
+
+      allow create, update: if isOwner(userId) &&
+        isRetailer() &&
+        hasOnlyAllowedFields(['uid', 'fullName', 'role', 'updatedAt']) &&
+        hasRequiredFields(['uid', 'fullName', 'role', 'updatedAt']) &&
+        request.resource.data.uid == userId &&
+        validStr(request.resource.data.fullName, 2, 100) &&
+        request.resource.data.role == 'Retailer' &&
+        request.resource.data.updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    match /farmerProfiles/{userId} {
+      allow read: if (isOwner(userId) && isFarmer()) || isAdmin();
+
+      allow create: if isOwner(userId) &&
+        isFarmer() &&
+        isValidFarmerProfile(request.resource.data, userId) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+
+      allow update: if isOwner(userId) &&
+        isFarmer() &&
+        isValidFarmerProfile(request.resource.data, userId) &&
+        areImmutableFieldsUnchanged(['uid', 'createdAt']) &&
+        request.resource.data.updatedAt == request.time;
+
+      allow delete: if isAdmin();
+    }
+
+    match /counters/{counterId} {
+      allow read: if isFarmer() || isAdmin();
+
+      allow create: if isFarmer() &&
+        counterId.matches("^batches_20\\d{2}$") &&
+        hasOnlyAllowedFields(['lastSeq', 'updatedAt']) &&
+        hasRequiredFields(['lastSeq', 'updatedAt']) &&
+        request.resource.data.lastSeq is int &&
+        request.resource.data.lastSeq == 1 &&
+        request.resource.data.updatedAt == request.time;
+
+      allow update: if isFarmer() &&
+        counterId.matches("^batches_20\\d{2}$") &&
+        hasOnlyAllowedFields(['lastSeq', 'updatedAt']) &&
+        hasRequiredFields(['lastSeq', 'updatedAt']) &&
+        request.resource.data.lastSeq is int &&
+        request.resource.data.lastSeq == resource.data.lastSeq + 1 &&
+        request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // ========================================================================
+    // Produce Batches Collection
+    // ========================================================================
+    match /batches/{batchId} {
+      allow get: if isAdmin() ||
+        (isFarmer() && resource.data.farmerId == request.auth.uid) ||
+        (isDistributor() && (
+          !('distributorId' in resource.data) ||
+          resource.data.distributorId == '' ||
+          resource.data.distributorId == request.auth.uid
+        )) ||
+        (isRetailer() && resource.data.assignedRetailerId == request.auth.uid);
+
+      allow list: if isAdmin() ||
+        (isFarmer() && resource.data.farmerId == request.auth.uid) ||
+        (isDistributor() && resource.data.distributorId == request.auth.uid) ||
+        (isRetailer() && resource.data.assignedRetailerId == request.auth.uid);
+
+      allow create: if (
+          isFarmer() &&
+          isValidBatch(request.resource.data, batchId) &&
+          request.resource.data.farmerId == request.auth.uid &&
+          request.resource.data.status == 'Pending' &&
+          (!('isDemo' in request.resource.data) || request.resource.data.isDemo == false) &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time
+        ) || (
+          isDistributor() &&
+          isValidBatch(request.resource.data, batchId) &&
+          request.resource.data.distributorId == request.auth.uid &&
+          ('parentBatchId' in request.resource.data) &&
+          request.resource.data.parentBatchId != '' &&
+          exists(/databases/$(database)/documents/batches/$(request.resource.data.parentBatchId)) &&
+          get(/databases/$(database)/documents/batches/$(request.resource.data.parentBatchId)).data.distributorId == request.auth.uid &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time
+        ) || (
+          isAdmin() &&
+          isValidBatch(request.resource.data, batchId) &&
+          request.resource.data.isDemo == true &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time
+        );
+
+      allow update: if isValidBatch(request.resource.data, batchId) &&
+        areImmutableFieldsUnchanged(['batchId', 'farmerId', 'createdAt']) &&
+        request.resource.data.updatedAt == request.time &&
+        (
+          (
+            isFarmer() &&
+            resource.data.farmerId == request.auth.uid &&
+            (!('distributorId' in resource.data) || resource.data.distributorId == '')
+          ) ||
+          (
+            isDistributor() &&
+            areImmutableFieldsUnchanged(['quantity', 'unit', 'harvestDate', 'cropName', 'cropCategory', 'variety', 'farmingMethod', 'certificationName', 'certificationId']) &&
+            (
+              !('distributorId' in resource.data) ||
+              resource.data.distributorId == '' ||
+              resource.data.distributorId == request.auth.uid
+            ) &&
+            request.resource.data.distributorId == request.auth.uid
+          ) ||
+          (
+            isRetailer() &&
+            resource.data.assignedRetailerId == request.auth.uid &&
+            areImmutableFieldsUnchanged([
+              'quantity', 'unit', 'harvestDate', 'cropName', 'cropCategory', 'variety',
+              'farmingMethod', 'certificationName', 'certificationId',
+              'distributorId', 'distributorName', 'distributorReceivedQty',
+              'distributorDispatchedQty', 'assignedRetailerId'
+            ])
+          ) ||
+          isAdmin()
+        );
+
+      allow delete: if isAdmin() && resource.data.isDemo == true;
+
+      match /history/{eventId} {
+        allow read: if isAdmin() ||
+          (isFarmer() && get(/databases/$(database)/documents/batches/$(batchId)).data.farmerId == request.auth.uid) ||
+          (isDistributor() && get(/databases/$(database)/documents/batches/$(batchId)).data.distributorId == request.auth.uid) ||
+          (isRetailer() && get(/databases/$(database)/documents/batches/$(batchId)).data.assignedRetailerId == request.auth.uid);
+
+        allow create: if isAuthenticated() &&
+          isValidBatchHistory(request.resource.data) &&
+          request.resource.data.createdAt == request.time &&
+          (
+            isBatchFarmerOwner(batchId) ||
+            isBatchDistributor(batchId) ||
+            isBatchAssignedRetailer(batchId) ||
+            isAdmin()
+          );
+
+        allow update, delete: if false;
+      }
+    }
+
+    // ========================================================================
+    // Supply Chain Events, Discrepancies, Relationships
+    // ========================================================================
+    match /supplyChainEvents/{eventId} {
+      allow read: if isAdmin() ||
+        resource.data.responsibleUserId == request.auth.uid ||
+        isBatchFarmerOwner(resource.data.batchId) ||
+        isBatchDistributor(resource.data.batchId) ||
+        isBatchAssignedRetailer(resource.data.batchId);
+
+      allow create: if isAuthenticated() &&
+        isValidSupplyChainEvent(request.resource.data, eventId) &&
+        (
+          isBatchFarmerOwner(request.resource.data.batchId) ||
+          isBatchDistributor(request.resource.data.batchId) ||
+          isBatchAssignedRetailer(request.resource.data.batchId) ||
+          isAdmin()
+        );
+
+      allow update: if false;
+      allow delete: if isAdmin() && resource.data.isDemo == true;
+    }
+
+    match /quantityDiscrepancies/{discrepancyId} {
+      allow read: if isAdmin() ||
+        resource.data.reportedByUid == request.auth.uid ||
+        isBatchFarmerOwner(resource.data.batchId) ||
+        isBatchDistributor(resource.data.batchId) ||
+        isBatchAssignedRetailer(resource.data.batchId);
+
+      allow create: if isAuthenticated() &&
+        isValidDiscrepancy(request.resource.data, discrepancyId) &&
+        (
+          isBatchDistributor(request.resource.data.batchId) ||
+          isBatchAssignedRetailer(request.resource.data.batchId) ||
+          isAdmin()
+        );
+
+      allow update: if isAdmin() &&
+        areImmutableFieldsUnchanged(['discrepancyId', 'batchId', 'stage', 'expectedQuantity', 'actualQuantity', 'difference', 'unit', 'reportedByUid', 'createdAt']);
+
+      allow delete: if isAdmin() && resource.data.isDemo == true;
+    }
+
+    match /batchRelationships/{relId} {
+      allow read: if isAdmin() ||
+        resource.data.createdByUid == request.auth.uid ||
+        isBatchFarmerOwner(resource.data.parentBatchId) ||
+        isBatchDistributor(resource.data.parentBatchId);
+
+      allow create: if isDistributor() &&
+        isValidRelationship(request.resource.data, relId) &&
+        isBatchDistributor(request.resource.data.parentBatchId);
+
+      allow update, delete: if false;
+    }
+
+    // ========================================================================
+    // Anomaly Alerts & Admin-Only Investigations
+    // ========================================================================
+    match /anomalyAlerts/{alertId} {
+      allow read: if isAdmin() || isBatchParticipant(resource.data.batchId);
+
+      allow create: if isValidAnomalyAlert(request.resource.data, alertId) &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time &&
+        (
+          (
+            isBatchParticipant(request.resource.data.batchId) &&
+            request.resource.data.resolutionStatus == 'Open'
+          ) ||
+          isAdmin()
+        );
+
+      allow update: if isValidAnomalyAlert(request.resource.data, alertId) &&
+        areImmutableFieldsUnchanged(['alertId', 'batchId', 'category', 'createdAt']) &&
+        request.resource.data.updatedAt == request.time &&
+        (
+          (
+            isBatchParticipant(request.resource.data.batchId) &&
+            areImmutableFieldsUnchanged(['resolutionStatus'])
+          ) ||
+          isAdmin()
+        );
+
+      allow delete: if isAdmin() && resource.data.isDemo == true;
+    }
+
+    match /anomalyInvestigations/{alertId} {
+      allow read, create, update: if isAdmin();
+      allow delete: if isAdmin() && resource.data.isDemo == true;
+    }
+
+    // ========================================================================
+    // Admin Audit Logs (Append-Only, Admin-Only)
+    // ========================================================================
+    match /adminAuditLogs/{logId} {
+      allow read: if isAdmin();
+
+      allow create: if isAdmin() &&
+        hasOnlyAllowedFields([
+          'logId', 'action', 'adminUid', 'adminName',
+          'targetType', 'targetId', 'reason', 'details', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'logId', 'action', 'adminUid', 'adminName',
+          'targetType', 'targetId', 'reason', 'createdAt'
+        ]) &&
+        request.resource.data.logId == logId &&
+        validStr(request.resource.data.action, 2, 100) &&
+        request.resource.data.adminUid == request.auth.uid &&
+        validStr(request.resource.data.adminName, 2, 100) &&
+        request.resource.data.targetType in ['user', 'alert', 'batch', 'system'] &&
+        validStr(request.resource.data.targetId, 1, 140) &&
+        validStr(request.resource.data.reason, 0, 400) &&
+        (!('details' in request.resource.data) || validStr(request.resource.data.details, 0, 500)) &&
+        request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // ========================================================================
+    // Public Verifications Collection (Zero PII, Zero Private Notes)
+    // ========================================================================
+    match /publicVerifications/{batchId} {
+      allow get: if true;
+      allow list: if isAdmin();
+
+      allow create: if (
+          (isBatchFarmerOwner(batchId) || isBatchDistributor(batchId)) &&
+          isValidPublicVerification(request.resource.data, batchId) &&
+          request.resource.data.certificationStatus in ['Claimed', 'Not Provided'] &&
+          request.resource.data.anomalyFlag == false &&
+          request.resource.data.anomalyReason == '' &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time
+        ) || (
+          isAdmin() &&
+          isValidPublicVerification(request.resource.data, batchId) &&
+          request.resource.data.createdAt == request.time &&
+          request.resource.data.updatedAt == request.time
+        );
+
+      allow update: if isValidPublicVerification(request.resource.data, batchId) &&
+        areImmutableFieldsUnchanged(['batchId', 'createdAt']) &&
+        request.resource.data.updatedAt == request.time &&
+        (
+          (
+            isBatchFarmerOwner(batchId) &&
+            request.resource.data.certificationStatus in ['Claimed', 'Not Provided'] &&
+            areImmutableFieldsUnchanged(['anomalyFlag', 'anomalyReason'])
+          ) ||
+          (
+            (isBatchDistributor(batchId) || isBatchAssignedRetailer(batchId)) &&
+            areImmutableFieldsUnchanged(['quantity', 'unit', 'harvestDate', 'cropName', 'cropCategory', 'variety', 'farmingMethod', 'certificationName', 'certificationId', 'certificationStatus', 'anomalyFlag', 'anomalyReason'])
+          ) ||
+          isAdmin()
+        );
+
+      allow delete: if isAdmin() && resource.data.isDemo == true;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

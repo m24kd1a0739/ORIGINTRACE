@@ -1,0 +1,136 @@
+.ot-inv-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  margin: auto;
+  width: min(94vw, 680px);
+  max-height: 92dvh;
+}
+
+.ot-inv-dialog::backdrop {
+  background: rgba(7, 27, 18, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.ot-inv-dialog__card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.ot-inv-dialog__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ot-inv-dialog__id {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-emerald-600);
+}
+
+.ot-inv-dialog__title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  color: var(--color-forest-900);
+  margin-top: 0.2rem;
+}
+
+.ot-inv-dialog__close {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ot-inv-dialog__summary {
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ot-inv-dialog__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.ot-inv-dialog__explain,
+.ot-inv-dialog__action {
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.ot-inv-dialog__evidence span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.ot-inv-dialog__evidence pre {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-forest-950);
+  color: var(--color-emerald-400);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  overflow-x: auto;
+}
+
+.ot-inv-dialog__audit {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+.ot-inv-dialog__audit h3 {
+  font-size: 0.94rem;
+  color: var(--color-forest-900);
+  margin-bottom: 0.65rem;
+}
+
+.ot-inv-dialog__audit ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ot-inv-dialog__audit li {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  font-size: 0.83rem;
+  color: var(--color-text-secondary);
+}
+
+.ot-inv-dialog__audit li span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+}

@@ -1,0 +1,287 @@
+.ot-farmer-shell {
+  min-height: 100dvh;
+  display: flex;
+  background-color: var(--color-surface-soft);
+}
+
+.ot-farmer-shell__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: rgba(7, 27, 18, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.ot-farmer-sidebar {
+  position: fixed;
+  inset-block: 0;
+  left: 0;
+  z-index: 50;
+  width: 276px;
+  background: linear-gradient(180deg, var(--color-forest-950) 0%, var(--color-forest-900) 100%);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem 1.05rem;
+  border-right: 1px solid rgba(52, 211, 153, 0.14);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.ot-farmer-sidebar.is-open {
+  transform: translateX(0);
+}
+
+.ot-farmer-sidebar__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ot-farmer-sidebar__brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ot-farmer-sidebar__close {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ot-farmer-sidebar__role-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-emerald-400);
+  background-color: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.72rem;
+  align-self: flex-start;
+}
+
+.ot-farmer-sidebar__nav {
+  flex: 1;
+  padding-block: 1.25rem;
+}
+
+.ot-farmer-sidebar__nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ot-farmer-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(236, 253, 245, 0.78);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.ot-farmer-sidebar__link svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+.ot-farmer-sidebar__link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+}
+
+.ot-farmer-sidebar__link.is-active {
+  background-color: var(--color-emerald-600);
+  color: var(--color-white);
+  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+}
+
+.ot-farmer-sidebar__footer {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ot-farmer-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.ot-farmer-sidebar__avatar {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 10px;
+  background-color: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--color-emerald-400);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ot-farmer-sidebar__user-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ot-farmer-sidebar__user-meta strong {
+  font-size: 0.88rem;
+  color: var(--color-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ot-farmer-sidebar__user-meta span {
+  font-size: 0.75rem;
+  color: rgba(236, 253, 245, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ot-farmer-sidebar__footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ot-farmer-sidebar__home {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(236, 253, 245, 0.72);
+}
+
+.ot-farmer-sidebar__home:hover {
+  color: var(--color-emerald-400);
+}
+
+.ot-farmer-sidebar__logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-white);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ot-farmer-sidebar__logout svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.ot-farmer-sidebar__logout:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Main Area */
+.ot-farmer-main-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ot-farmer-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.85rem clamp(1rem, 3vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ot-farmer-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ot-farmer-topbar__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  color: var(--color-forest-900);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ot-farmer-topbar__menu-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ot-farmer-topbar__pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-emerald-600);
+  background-color: var(--color-emerald-50);
+  border: 1px solid var(--color-emerald-100);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.ot-farmer-content {
+  flex: 1;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  max-width: 1240px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 960px) {
+  .ot-farmer-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    transform: translateX(0);
+    flex-shrink: 0;
+  }
+
+  .ot-farmer-sidebar__close,
+  .ot-farmer-topbar__menu-btn,
+  .ot-farmer-shell__backdrop {
+    display: none;
+  }
+}

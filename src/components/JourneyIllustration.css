@@ -1,0 +1,202 @@
+.ot-journey {
+  padding-block: var(--section-py);
+  background-color: var(--color-surface-soft);
+  border-block: 1px solid var(--color-border);
+}
+
+.ot-journey__board {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-md);
+}
+
+.ot-journey__scene {
+  background: linear-gradient(180deg, #f5fbf7 0%, #ffffff 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.ot-journey__svg {
+  width: 100%;
+  height: auto;
+  min-height: 110px;
+}
+
+.ot-journey__nodes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ot-journey__node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.4rem;
+  padding: 1rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ot-journey__node:hover {
+  border-color: var(--color-emerald-500);
+  transform: translateY(-2px);
+}
+
+.ot-journey__node.is-active {
+  background-color: var(--color-forest-900);
+  border-color: var(--color-forest-900);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.ot-journey__node-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.2rem;
+}
+
+.ot-journey__step {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-emerald-600);
+  background-color: var(--color-emerald-50);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+
+.ot-journey__node.is-active .ot-journey__step {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: var(--color-emerald-400);
+}
+
+.ot-journey__node-icon {
+  color: var(--color-forest-700);
+  display: inline-flex;
+}
+
+.ot-journey__node.is-active .ot-journey__node-icon {
+  color: var(--color-emerald-400);
+}
+
+.ot-journey__node-actor {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.ot-journey__node.is-active .ot-journey__node-actor {
+  color: rgba(236, 253, 245, 0.75);
+}
+
+.ot-journey__node-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Detail Strip */
+.ot-journey__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-emerald-50);
+  border: 1px solid var(--color-emerald-100);
+}
+
+.ot-journey__detail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-emerald-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.ot-journey__detail-badge svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ot-journey__detail-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-forest-900);
+  margin-bottom: 0.35rem;
+}
+
+.ot-journey__detail-desc {
+  font-size: 0.94rem;
+  color: var(--color-text-secondary);
+  max-width: 65ch;
+}
+
+.ot-journey__detail-record {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.ot-journey__record-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.ot-journey__record-code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-forest-900);
+  word-break: break-word;
+}
+
+@media (min-width: 640px) {
+  .ot-journey__nodes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ot-journey__nodes {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .ot-journey__detail {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ot-journey__detail-record {
+    min-width: 320px;
+    flex-shrink: 0;
+  }
+}

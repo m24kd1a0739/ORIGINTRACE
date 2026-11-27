@@ -1,0 +1,219 @@
+.ot-qr-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  margin: auto;
+  width: min(94vw, 520px);
+  max-width: 520px;
+  overflow: visible;
+}
+
+.ot-qr-dialog::backdrop {
+  background: rgba(7, 27, 18, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.ot-qr-dialog__card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.35rem, 3vw, 1.9rem);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ot-qr-dialog__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ot-qr-dialog__eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-emerald-600);
+  margin-bottom: 0.25rem;
+}
+
+.ot-qr-dialog__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--color-forest-900);
+  line-height: 1.2;
+}
+
+.ot-qr-dialog__close {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-forest-900);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ot-qr-dialog__close:hover {
+  background-color: var(--color-surface-muted);
+}
+
+.ot-qr-print-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-soft);
+  border: 1.5px solid var(--color-border);
+}
+
+.ot-qr-print-sheet__brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.ot-qr-print-sheet__brand strong {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--color-forest-900);
+}
+
+.ot-qr-print-sheet__brand span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-emerald-600);
+}
+
+.ot-qr-print-sheet__box {
+  width: 224px;
+  height: 224px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  padding: 0.55rem;
+}
+
+.ot-qr-print-sheet__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ot-qr-print-sheet__loading {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.ot-qr-print-sheet__id {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-forest-900);
+  letter-spacing: 0.03em;
+}
+
+.ot-qr-print-sheet__meta {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ot-qr-dialog__url-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+}
+
+.ot-qr-dialog__url-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.ot-qr-dialog__url-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-forest-900);
+  word-break: break-all;
+}
+
+.ot-qr-dialog__actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+@media (min-width: 480px) {
+  .ot-qr-dialog__actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ot-qr-dialog__actions > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.ot-qr-dialog__footer {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-emerald-600);
+}
+
+.ot-qr-dialog__footer a:hover {
+  text-decoration: underline;
+}
+
+/* Clean Print Mode when printing QR dialog */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .ot-qr-dialog,
+  .ot-qr-print-sheet,
+  .ot-qr-print-sheet * {
+    visibility: visible !important;
+  }
+
+  .ot-qr-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-shadow: none;
+  }
+
+  .ot-qr-dialog__card {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .ot-no-print {
+    display: none !important;
+  }
+
+  .ot-qr-print-sheet {
+    border: 2px solid #0d2b1d;
+    background: #ffffff;
+    padding: 2rem;
+  }
+}

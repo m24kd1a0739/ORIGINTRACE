@@ -1,0 +1,105 @@
+.ot-footer {
+  background-color: var(--color-forest-950);
+  color: rgba(236, 253, 245, 0.85);
+  padding-block: clamp(3.25rem, 6vw, 4.75rem) 2rem;
+  border-top: 1px solid rgba(52, 211, 153, 0.16);
+}
+
+.ot-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ot-footer__summary {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(236, 253, 245, 0.72);
+  max-width: 36ch;
+}
+
+.ot-footer__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.15rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  font-size: 0.78rem;
+  color: var(--color-emerald-400);
+}
+
+.ot-footer__heading {
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+  margin-bottom: 0.95rem;
+}
+
+.ot-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  font-size: 0.9rem;
+  color: rgba(236, 253, 245, 0.72);
+}
+
+.ot-footer__list a,
+.ot-footer__link-btn {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.ot-footer__list a:hover,
+.ot-footer__link-btn:hover {
+  color: var(--color-emerald-400);
+}
+
+.ot-footer__link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+}
+
+.ot-footer__stage-note {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: rgba(236, 253, 245, 0.54);
+  line-height: 1.5;
+}
+
+.ot-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  font-size: 0.82rem;
+  color: rgba(236, 253, 245, 0.58);
+}
+
+@media (min-width: 640px) {
+  .ot-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ot-footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (min-width: 960px) {
+  .ot-footer__grid {
+    grid-template-columns: 1.5fr 0.8fr 1fr 1fr;
+  }
+}

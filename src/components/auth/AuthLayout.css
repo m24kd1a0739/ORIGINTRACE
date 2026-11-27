@@ -1,0 +1,217 @@
+.ot-auth-page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--color-surface-soft);
+}
+
+.ot-auth-page__aside {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2rem, 4vw, 3.25rem);
+  background: radial-gradient(circle at 85% 15%, #194d34 0%, var(--color-forest-900) 55%, var(--color-forest-950) 100%);
+  color: var(--color-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.ot-auth-page__aside::after {
+  content: '';
+  position: absolute;
+  inset: auto -18% -18% auto;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.ot-auth-page__aside-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ot-auth-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.ot-auth-page__back:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.ot-auth-page__back svg,
+.ot-auth-page__mobile-back svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ot-auth-page__aside-body {
+  position: relative;
+  z-index: 1;
+  max-width: 32rem;
+  margin-block: 2.5rem;
+}
+
+.ot-auth-page__ag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: var(--color-emerald-400);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 1.35rem;
+}
+
+.ot-auth-page__ag-pill svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ot-auth-page__aside-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  line-height: 1.16;
+  color: var(--color-white);
+  margin-bottom: 1rem;
+}
+
+.ot-auth-page__aside-copy {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(236, 253, 245, 0.8);
+  margin-bottom: 1.75rem;
+}
+
+.ot-auth-page__assurances {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ot-auth-page__assurances li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: rgba(236, 253, 245, 0.88);
+}
+
+.ot-auth-page__assurances svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--color-emerald-400);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.ot-auth-page__aside-foot {
+  position: relative;
+  z-index: 1;
+  font-size: 0.82rem;
+  color: rgba(236, 253, 245, 0.58);
+}
+
+/* Right Main Column */
+.ot-auth-page__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem var(--gutter) 2.5rem;
+}
+
+.ot-auth-page__mobile-bar {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.ot-auth-page__mobile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  color: var(--color-forest-900);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.ot-auth-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3.5vw, 2.35rem);
+  box-shadow: var(--shadow-md);
+}
+
+.ot-auth-card__header {
+  margin-bottom: 1.5rem;
+}
+
+.ot-auth-card__badge {
+  display: inline-block;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-emerald-50);
+  border: 1px solid var(--color-emerald-100);
+  color: var(--color-emerald-600);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.ot-auth-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.6vw, 1.95rem);
+  line-height: 1.18;
+  color: var(--color-forest-900);
+  margin-bottom: 0.4rem;
+}
+
+.ot-auth-card__subtitle {
+  font-size: 0.93rem;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 960px) {
+  .ot-auth-page {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+
+  .ot-auth-page__aside {
+    display: flex;
+  }
+
+  .ot-auth-page__mobile-bar {
+    display: none;
+  }
+}

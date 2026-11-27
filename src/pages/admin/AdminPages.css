@@ -1,0 +1,224 @@
+.ot-admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .ot-admin-kpis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1180px) {
+  .ot-admin-kpis {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.ot-sev-pill,
+.ot-res-pill,
+.ot-risk-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ot-sev-pill.is-critical,
+.ot-risk-pill.is-critical {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid rgba(185, 28, 28, 0.28);
+}
+
+.ot-sev-pill.is-high,
+.ot-risk-pill.is-high {
+  background-color: #fff7ed;
+  color: #c2410c;
+  border: 1px solid rgba(194, 65, 12, 0.28);
+}
+
+.ot-sev-pill.is-medium,
+.ot-risk-pill.is-medium {
+  background-color: var(--color-amber-50);
+  color: var(--color-amber-600);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+
+.ot-sev-pill.is-low,
+.ot-risk-pill.is-low {
+  background-color: var(--color-emerald-50);
+  color: var(--color-emerald-600);
+  border: 1px solid var(--color-emerald-100);
+}
+
+.ot-res-pill {
+  background-color: var(--color-surface-muted);
+  color: var(--color-forest-900);
+  border: 1px solid var(--color-border);
+}
+
+.ot-res-pill.is-resolved {
+  background-color: var(--color-emerald-50);
+  color: var(--color-emerald-600);
+  border-color: var(--color-emerald-100);
+}
+
+.ot-res-pill.is-under {
+  background-color: var(--color-amber-50);
+  color: var(--color-amber-600);
+}
+
+.ot-admin-toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (min-width: 720px) {
+  .ot-admin-toolbar {
+    grid-template-columns: 1.3fr repeat(3, 1fr);
+  }
+}
+
+.ot-analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 860px) {
+  .ot-analytics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ot-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ot-bar-row__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-forest-900);
+  margin-bottom: 0.3rem;
+}
+
+.ot-bar-track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.ot-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-forest-800), var(--color-emerald-500));
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.ot-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ot-cmd-section-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--color-forest-900);
+  margin: 0 0 0.75rem;
+}
+
+.ot-skeleton {
+  min-height: 98px;
+  justify-content: center;
+}
+
+.ot-skeleton__line {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-muted) 25%,
+    rgba(255, 255, 255, 0.75) 50%,
+    var(--color-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: ot-shimmer 1.4s ease-in-out infinite;
+}
+
+.ot-skeleton__line.is-short {
+  width: 60%;
+  height: 12px;
+}
+
+.ot-skeleton__line.is-tall {
+  width: 40%;
+  height: 28px;
+  margin-top: 0.45rem;
+}
+
+@keyframes ot-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ot-date-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ot-chart-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ot-geo-map-wrap {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(180deg, #f3faf6 0%, #ffffff 100%);
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.ot-geo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.ot-geo-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+}

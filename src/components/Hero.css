@@ -1,0 +1,340 @@
+.ot-hero {
+  position: relative;
+  padding-block: clamp(3.25rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6rem);
+  overflow: hidden;
+  background: linear-gradient(180deg, #f3faf5 0%, #ffffff 68%);
+}
+
+.ot-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 12% 72%, rgba(13, 43, 29, 0.06) 0%, transparent 38%);
+}
+
+.ot-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.ot-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-forest-900);
+  margin-bottom: 1.35rem;
+  max-width: 100%;
+}
+
+.ot-hero__badge-code {
+  padding: 0.25rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-forest-900);
+  color: var(--color-emerald-400);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ot-hero__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 4.7vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-forest-900);
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+.ot-hero__title-accent {
+  color: var(--color-emerald-600);
+}
+
+.ot-hero__subtitle {
+  font-size: clamp(1rem, 1.35vw, 1.13rem);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  max-width: 56ch;
+  margin-bottom: 2rem;
+}
+
+.ot-hero__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.ot-hero__trust-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ot-hero__trust-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ot-hero__trust-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-emerald-600);
+  flex-shrink: 0;
+}
+
+/* Visual Passport Card */
+.ot-hero__visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ot-passport {
+  width: 100%;
+  max-width: 470px;
+  background-color: var(--color-forest-900);
+  color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.ot-passport::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28), transparent 70%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ot-passport {
+    animation: floatGentle 6s ease-in-out infinite;
+  }
+}
+
+.ot-passport__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.3rem;
+}
+
+.ot-passport__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--color-emerald-400);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ot-passport__chip svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ot-passport__id {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: rgba(236, 253, 245, 0.75);
+}
+
+.ot-passport__crop {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 1.2rem;
+}
+
+.ot-passport__crop-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background-color: rgba(16, 185, 129, 0.2);
+  color: var(--color-emerald-400);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ot-passport__crop-name {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 0.2rem;
+}
+
+.ot-passport__crop-meta {
+  font-size: 0.82rem;
+  color: rgba(236, 253, 245, 0.75);
+}
+
+.ot-passport__checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 1.35rem;
+}
+
+.ot-passport__check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.06);
+  font-size: 0.83rem;
+  color: rgba(236, 253, 245, 0.84);
+}
+
+.ot-passport__check-row strong.is-good {
+  color: var(--color-emerald-400);
+  font-weight: 600;
+  text-align: right;
+}
+
+.ot-passport__footer {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-lg);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ot-passport__qr-box {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  color: var(--color-forest-900);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.ot-passport__qr-svg {
+  width: 44px;
+  height: 44px;
+}
+
+.ot-passport__scan-line {
+  position: absolute;
+  inset-inline: 4px;
+  top: -12px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-emerald-500), transparent);
+  box-shadow: 0 0 8px var(--color-emerald-500);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ot-passport__scan-line {
+    animation: scanSweep 2.6s ease-in-out infinite;
+  }
+}
+
+.ot-passport__score-label {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(236, 253, 245, 0.7);
+}
+
+.ot-passport__score-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-white);
+}
+
+.ot-passport__score-value span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(236, 253, 245, 0.65);
+}
+
+.ot-passport__score-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-emerald-400);
+}
+
+.ot-hero__floating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-forest-900);
+}
+
+.ot-hero__pulse {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-emerald-500);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ot-hero__pulse::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--color-emerald-500);
+    animation: pulseRing 2s ease-out infinite;
+  }
+}
+
+@media (min-width: 960px) {
+  .ot-hero__grid {
+    grid-template-columns: 1.12fr 0.88fr;
+  }
+}
